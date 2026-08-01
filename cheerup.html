@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cheer Up Maggie 🌻 — From Your Roshii</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --pink:#ff6b9d;--pink-light:#ff9ec4;--peach:#ffb088;
+  --gold:#ffd166;--lavender:#c3a6ff;--mint:#7fdbca;
+  --warm-gradient:linear-gradient(135deg,#ff6b9d,#ffd166);
+  --cute-gradient:linear-gradient(135deg,#ff9ec4,#c3a6ff);
+  --bg:#0d0015;--glass:rgba(255,255,255,.05);--glass-b:rgba(255,255,255,.08);
+  --text:#fff5f7;--muted:#d4b0c0;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Quicksand','Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;font-weight:500;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+
+::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--pink);border-radius:4px;}
+
+/* BG */
+#particleCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.float-emoji{position:fixed;z-index:0;pointer-events:none;opacity:0;animation:floatUp linear forwards;}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6) rotate(0deg);}10%{opacity:.85;}85%{opacity:.5;}100%{opacity:0;transform:translateY(-100vh) scale(1.1) rotate(25deg);}}
+
+/* MUSIC */
+.music-toggle{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;width:56px;height:56px;border-radius:50%;border:2px solid var(--pink);background:rgba(13,0,21,.85);backdrop-filter:blur(12px);color:var(--pink-light);font-size:1.5rem;cursor:pointer;transition:.3s;box-shadow:0 4px 24px rgba(255,107,157,.25);display:flex;align-items:center;justify-content:center;}
+.music-toggle:hover{transform:scale(1.15);background:var(--pink);color:#fff;}
+.music-toggle.playing{animation:mPulse 1.5s ease-in-out infinite;}
+@keyframes mPulse{0%,100%{box-shadow:0 4px 20px rgba(255,107,157,.25);}50%{box-shadow:0 4px 40px rgba(255,107,157,.35),0 0 70px rgba(255,209,102,.12);}}
+
+/* SECTIONS */
+.section{position:relative;z-index:1;padding:5rem 1.5rem;}
+.section:nth-child(even){background:rgba(255,107,157,.02);}
+.section-inner{max-width:850px;margin:0 auto;}
+.section-title{font-size:2.2rem;text-align:center;margin-bottom:.5rem;background:var(--warm-gradient);-webkit-background-clip:text;color:transparent;}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:2.5rem;font-size:1.05rem;}
+
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.revealed{opacity:1;transform:translateY(0);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1;padding:2rem;}
+.hero::before{content:'';position:absolute;width:550px;height:550px;background:radial-gradient(circle,rgba(255,107,157,.1),transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;}
+.hero-emoji{font-size:5rem;animation:wiggle 2s ease-in-out infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(0deg) scale(1);}15%{transform:rotate(-8deg) scale(1.05);}30%{transform:rotate(8deg) scale(1.05);}45%{transform:rotate(-5deg);}60%{transform:rotate(5deg);}75%{transform:rotate(-2deg);}90%{transform:rotate(2deg);}}
+.hero-title{font-size:clamp(2.2rem,7vw,4rem);font-weight:900;line-height:1.2;background:var(--warm-gradient);-webkit-background-clip:text;color:transparent;margin:.8rem 0;}
+.hero-sub{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--pink-light);margin-top:.3rem;}
+.hero-tagline{font-size:1.05rem;color:var(--muted);margin-top:1rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.8;}
+.scroll-indicator{margin-top:2.5rem;cursor:pointer;}
+.scroll-indicator span{font-size:.85rem;color:var(--muted);}
+.scroll-arrow{font-size:1.5rem;color:var(--pink);animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(10px);}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* GLASS */
+.glass-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:20px;padding:2.5rem;transition:.4s;}
+.glass-card:hover{border-color:rgba(255,107,157,.2);box-shadow:0 8px 40px rgba(255,107,157,.06);}
+
+/* HUG */
+.hug-area{text-align:center;}
+.hug-big{font-size:6rem;cursor:pointer;transition:transform .2s;display:inline-block;user-select:none;}
+.hug-big:active{transform:scale(1.25);}
+.hug-btn{display:block;margin:1.5rem auto;padding:1rem 2.5rem;font-size:1.2rem;background:var(--warm-gradient);border:none;border-radius:50px;color:#fff;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 6px 25px rgba(255,107,157,.25);font-family:'Quicksand',sans-serif;}
+.hug-btn:hover{transform:scale(1.06);box-shadow:0 10px 35px rgba(255,107,157,.35);}
+.hug-btn:active{transform:scale(1.12);}
+.hug-counter{text-align:center;margin-top:.8rem;font-size:1rem;color:var(--gold);}
+.hug-msg{text-align:center;font-size:1.25rem;margin-top:1rem;min-height:1.5em;color:var(--pink-light);font-family:'Dancing Script',cursive;font-size:1.5rem;}
+
+/* SMILE GRID */
+.smile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.smile-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-left:4px solid var(--pink);border-radius:16px;padding:1.4rem;display:flex;align-items:center;gap:1rem;transition:.4s;}
+.smile-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 25px rgba(255,209,102,.08);}
+.smile-emoji{font-size:2rem;flex-shrink:0;}
+.smile-card p{font-size:.92rem;color:var(--muted);}
+
+/* COMPLIMENT */
+.compliment-box{text-align:center;min-height:110px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-style:italic;color:var(--gold);padding:1.5rem;line-height:1.9;transition:opacity .3s;}
+.compliment-btn{display:block;margin:1.2rem auto 0;padding:.8rem 2rem;background:var(--cute-gradient);border:none;border-radius:50px;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:.3s;font-family:'Quicksand',sans-serif;}
+.compliment-btn:hover{transform:translateY(-3px);box-shadow:0 6px 25px rgba(195,166,255,.25);}
+
+/* JOKES */
+.joke-list{display:flex;flex-direction:column;gap:1rem;}
+.joke-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:18px;padding:1.8rem;text-align:center;cursor:pointer;transition:.4s;overflow:hidden;}
+.joke-card:hover{border-color:var(--pink);}
+.joke-q{font-size:1.1rem;margin-bottom:.8rem;}
+.joke-a{font-size:1.05rem;color:var(--gold);max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .5s;opacity:0;font-weight:600;}
+.joke-card.show-answer .joke-a{max-height:80px;opacity:1;margin-top:.5rem;}
+.joke-tap{font-size:.78rem;color:var(--muted);opacity:.5;margin-top:.3rem;}
+
+/* MOOD */
+.mood-meter{display:flex;flex-direction:column;align-items:center;gap:1.5rem;}
+.mood-face{font-size:5rem;transition:all .3s;}
+.mood-slider{width:100%;max-width:380px;-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(90deg,#555,var(--pink),var(--gold));outline:none;cursor:pointer;}
+.mood-slider::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 18px rgba(255,209,102,.5);transition:.2s;}
+.mood-slider::-webkit-slider-thumb:hover{transform:scale(1.15);}
+.mood-label{font-size:1.15rem;color:var(--pink-light);font-weight:600;text-align:center;}
+
+/* AFFIRMATIONS */
+.affirm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.affirm-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:18px;padding:1.6rem;text-align:center;transition:.4s;cursor:default;}
+.affirm-card:hover{border-color:var(--lavender);transform:scale(1.03);box-shadow:0 8px 30px rgba(195,166,255,.08);}
+.affirm-emoji{font-size:2rem;display:block;margin-bottom:.5rem;}
+.affirm-card p{font-size:.95rem;color:var(--text);font-style:italic;}
+
+/* LETTER */
+.letter-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:22px;padding:2.5rem;line-height:2;font-size:1.02rem;position:relative;overflow:hidden;}
+.letter-card::before{content:'💌';position:absolute;top:-15px;right:-15px;font-size:7rem;opacity:.04;transform:rotate(12deg);}
+.letter-card p{margin-bottom:1rem;}
+.letter-greeting{font-family:'Great Vibes',cursive;font-size:2.3rem;color:var(--pink-light);margin-bottom:1.3rem!important;}
+.letter-sign{font-family:'Great Vibes',cursive;font-size:1.8rem;color:var(--pink);}
+
+/* PROMISES */
+.promise-list{display:flex;flex-direction:column;gap:1rem;}
+.promise-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-b);border-radius:16px;padding:1.4rem;display:flex;align-items:center;gap:1.2rem;transition:.4s;}
+.promise-card:hover{border-color:var(--pink);transform:translateX(6px);}
+.promise-card span{width:38px;height:38px;border-radius:50%;background:var(--warm-gradient);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;}
+.promise-card p{color:var(--muted);font-size:.95rem;}
+
+/* CUTE STICKER WALL */
+.sticker-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;}
+.sticker{font-size:3.5rem;cursor:pointer;transition:transform .3s;display:inline-block;filter:drop-shadow(0 4px 12px rgba(255,107,157,.2));}
+.sticker:hover{transform:scale(1.35) rotate(10deg);}
+.sticker:active{transform:scale(1.5) rotate(-5deg);}
+.sticker-tip{text-align:center;font-size:.85rem;color:var(--muted);opacity:.6;margin-top:1rem;}
+
+/* HAPPY ENDING */
+.happy-section{text-align:center;padding:7rem 1.5rem!important;position:relative;}
+.happy-section::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(255,209,102,.08),transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.happy-title{font-size:clamp(2.2rem,6vw,3.5rem);background:var(--warm-gradient);-webkit-background-clip:text;color:transparent;margin-bottom:1rem;}
+.happy-btn{margin-top:2rem;padding:1.1rem 3rem;font-size:1.3rem;background:var(--warm-gradient);border:none;border-radius:50px;color:#fff;font-weight:700;cursor:pointer;transition:.3s;box-shadow:0 6px 30px rgba(255,107,157,.25);animation:glow 2s ease-in-out infinite;font-family:'Quicksand',sans-serif;}
+@keyframes glow{0%,100%{box-shadow:0 6px 30px rgba(255,107,157,.25);}50%{box-shadow:0 6px 50px rgba(255,209,102,.35),0 0 70px rgba(255,107,157,.12);}}
+.happy-btn:hover{transform:scale(1.08);}
+.happy-result{margin-top:2rem;font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--gold);min-height:3rem;}
+
+/* FOOTER */
+.site-footer{position:relative;z-index:1;text-align:center;padding:2.5rem;border-top:1px solid rgba(255,255,255,.04);color:var(--muted);font-size:.85rem;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .section{padding:3.5rem 1rem;}
+  .smile-grid,.affirm-grid{grid-template-columns:1fr;}
+  .sticker{font-size:2.8rem;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+<div id="floatContainer"></div>
+
+<audio id="bgMusic" loop preload="auto"><source src="cheerup-song.mp3" type="audio/mpeg"/></audio>
+<button id="musicToggle" class="music-toggle" title="Toggle Music">🎵</button>
+
+<!-- NO LOGIN — OPENS DIRECTLY -->
+<main id="app">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div style="animation:fadeSlideUp 1s ease forwards">
+    <div class="hero-emoji">🐻</div>
+    <h1 class="hero-title">Hey Maggie,<br/>Roshii Is Here!</h1>
+    <p class="hero-sub">Don't be sad, cutie pie 🧁</p>
+    <p class="hero-tagline">I made this whole little world just to see that adorable smile again. So take a deep breath, relax, and let your Roshii make everything better~ 💕</p>
+    <div class="scroll-indicator" onclick="document.getElementById('acknowledge').scrollIntoView({behavior:'smooth'})"><span>let me cheer you up ↓</span><div class="scroll-arrow">⌄</div></div>
+  </div>
+</section>
+
+<!-- 2. ACKNOWLEDGE -->
+<section class="section" id="acknowledge"><div class="section-inner">
+  <h2 class="section-title reveal">I Know, Baby 🥺💛</h2>
+  <div class="glass-card reveal" style="border-left:4px solid var(--pink);line-height:2;font-size:1.05rem;">
+    <p>Maggie, I know you got scolded and I know it hurts. But listen to me, okay? 🤗</p>
+    <p>Your mom scolded you because she loves you <strong style="color:var(--gold)">SO much</strong>. Moms do that — they get angry for 5 minutes and then they love you for a lifetime. By tomorrow, she'll be back to normal and probably asking what you want for dinner 🍕</p>
+    <p><strong style="color:var(--pink-light)">It's NOT your fault. Nothing bad happened.</strong> It was just a tiny bump. And bumps go away, but you know what doesn't go away? <strong style="color:var(--gold)">Your cuteness.</strong> That's permanent. 🐰✨</p>
+    <p>So no more sad face, okay? Your Roshii doesn't like it when his Maggie is sad 🥺💕</p>
+  </div>
+</div></section>
+
+<!-- 3. CUTE STICKER WALL -->
+<section class="section" id="stickers"><div class="section-inner">
+  <h2 class="section-title reveal">Tap The Cute Stickers! 🧸</h2>
+  <p class="section-sub reveal">Each one has a little surprise~ tap tap tap! 💕</p>
+  <div class="glass-card reveal">
+    <div class="sticker-wall" id="stickerWall">
+      <span class="sticker" data-msg="Roshii sends a teddy bear hug! 🧸💕">🧸</span>
+      <span class="sticker" data-msg="You're sweeter than this! 🍰">🍰</span>
+      <span class="sticker" data-msg="Maggie's smile = sunshine! ☀️">☀️</span>
+      <span class="sticker" data-msg="You're a star, never forget! ⭐">⭐</span>
+      <span class="sticker" data-msg="Sending rainbow vibes! 🌈">🌈</span>
+      <span class="sticker" data-msg="You're blooming, Maggie! 🌸">🌸</span>
+      <span class="sticker" data-msg="Cutest bunny in Mysore! 🐰">🐰</span>
+      <span class="sticker" data-msg="This butterfly is for you! 🦋">🦋</span>
+      <span class="sticker" data-msg="Sweet like candy! 🍬">🍬</span>
+      <span class="sticker" data-msg="Roshii's heart is yours! 💖">💖</span>
+      <span class="sticker" data-msg="Warm cup of love for you! ☕">☕</span>
+      <span class="sticker" data-msg="You're magical, Maggie! ✨">✨</span>
+    </div>
+    <p class="sticker-tip">tap each sticker for a cute message~</p>
+    <p class="hug-msg" id="stickerMsg"></p>
+  </div>
+</div></section>
+
+<!-- 4. VIRTUAL HUG -->
+<section class="section" id="hug"><div class="section-inner">
+  <h2 class="section-title reveal">Virtual Hug Machine 🫂</h2>
+  <p class="section-sub reveal">Every tap sends a warm squishy hug from Bangalore to Mysore~</p>
+  <div class="glass-card reveal hug-area">
+    <div class="hug-big" id="hugEmoji">🤗</div>
+    <button class="hug-btn" id="hugBtn">Hug Me, Roshii! 🫂💕</button>
+    <p class="hug-counter" id="hugCounter">Hugs received: 0</p>
+    <p class="hug-msg" id="hugMsg"></p>
+  </div>
+</div></section>
+
+<!-- 5. REASONS TO SMILE -->
+<section class="section" id="smile"><div class="section-inner">
+  <h2 class="section-title reveal">Reasons To Smile, Cutie! 😊</h2>
+  <p class="section-sub reveal">Even on the worst day, all of these are true~</p>
+  <div class="smile-grid">
+    <div class="smile-card reveal"><span class="smile-emoji">🐰</span><p>You're the cutest girl in all of Mysore (and Bangalore knows it!)</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">💪</span><p>You're strong enough to handle anything — even grumpy moms</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">🤭</span><p>Your "fuck you"s still make someone's heart do backflips 150 km away</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">🌙</span><p>Tonight's late-night chat with Roshii will make everything okay~</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">🧁</span><p>You deserve cake today. Eat something yummy, Maggie!</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">📱</span><p>Right now someone in Bangalore is refreshing his phone for YOUR text</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">🎂</span><p>April 14th babies are literally the most adorable humans ever</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">💕</span><p>You said YES yesterday and made Roshii the happiest boy alive!</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">🌈</span><p>After every storm comes a rainbow — your rainbow is coming, Maggie~</p></div>
+    <div class="smile-card reveal"><span class="smile-emoji">🧸</span><p>Bad days end. But Roshii's love for you? That's forever, baby.</p></div>
+  </div>
+</div></section>
+
+<!-- 6. COMPLIMENT GENERATOR -->
+<section class="section" id="compliments"><div class="section-inner">
+  <h2 class="section-title reveal">Roshii's Compliment Dispenser 💐</h2>
+  <p class="section-sub reveal">Keep clicking for unlimited cute compliments~</p>
+  <div class="glass-card reveal">
+    <div class="compliment-box" id="complimentBox">"Click below, cutie pie~ 🧁"</div>
+    <button class="compliment-btn" id="complimentBtn">Give Me a Compliment! 🌸</button>
+  </div>
+</div></section>
+
+<!-- 7. JOKES -->
+<section class="section" id="jokes"><div class="section-inner">
+  <h2 class="section-title reveal">Giggle Time! 😂🤭</h2>
+  <p class="section-sub reveal">Tap each card to see the punchline~</p>
+  <div class="joke-list reveal">
+    <div class="joke-card" onclick="this.classList.toggle('show-answer')"><p class="joke-q">Why did Roshii learn geography? 🤔</p><p class="joke-a">So he could find the shortest route to Mysore… and to Maggie! 😂🗺️💕</p><p class="joke-tap">~ tap to reveal ~</p></div>
+    <div class="joke-card" onclick="this.classList.toggle('show-answer')"><p class="joke-q">What happens when Maggie says "fuck you" to Roshii? 🤔</p><p class="joke-a">He screenshots it, saves it in "Cute Moments" folder, and smiles for 3 hours! 😂📸</p><p class="joke-tap">~ tap to reveal ~</p></div>
+    <div class="joke-card" onclick="this.classList.toggle('show-answer')"><p class="joke-q">Why did the phone break up with Roshii? 🤔</p><p class="joke-a">Because he only has eyes (and battery) for Maggie's chat! 😂🔋</p><p class="joke-tap">~ tap to reveal ~</p></div>
+    <div class="joke-card" onclick="this.classList.toggle('show-answer')"><p class="joke-q">What's Roshii's superpower? 🤔</p><p class="joke-a">Making websites at 3 AM just to see Maggie smile! 😂💻✨</p><p class="joke-tap">~ tap to reveal ~</p></div>
+    <div class="joke-card" onclick="this.classList.toggle('show-answer')"><p class="joke-q">What would Roshii do with a teleporter? 🤔</p><p class="joke-a">Teleport to Mysore, give Maggie a hug, say "fuck you too" and teleport back! 😂🫂</p><p class="joke-tap">~ tap to reveal ~</p></div>
+  </div>
+</div></section>
+
+<!-- 8. MOOD METER -->
+<section class="section" id="moodmeter"><div class="section-inner">
+  <h2 class="section-title reveal">Maggie's Mood-O-Meter! 🎭</h2>
+  <p class="section-sub reveal">Drag the slider and watch your mood grow~</p>
+  <div class="glass-card reveal">
+    <div class="mood-meter">
+      <div class="mood-face" id="moodFace">😢</div>
+      <input type="range" min="0" max="100" value="20" class="mood-slider" id="moodSlider"/>
+      <p class="mood-label" id="moodLabel">Let's make this go higher~ ↑</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9. AFFIRMATIONS -->
+<section class="section" id="affirmations"><div class="section-inner">
+  <h2 class="section-title reveal">Say These Out Loud, Maggie 🪞✨</h2>
+  <p class="section-sub reveal">You deserve to hear every single one of these~</p>
+  <div class="affirm-grid">
+    <div class="affirm-card reveal"><span class="affirm-emoji">👑</span><p>"I am worthy of love and all good things"</p></div>
+    <div class="affirm-card reveal"><span class="affirm-emoji">🌊</span><p>"This too shall pass. I am bigger than any bad day"</p></div>
+    <div class="affirm-card reveal"><span class="affirm-emoji">💎</span><p>"I am enough, exactly as I am, right now"</p></div>
+    <div class="affirm-card reveal"><span class="affirm-emoji">🔥</span><p>"My feelings are valid. It's okay to feel upset"</p></div>
+    <div class="affirm-card reveal"><span class="affirm-emoji">🌸</span><p>"Tomorrow is brand new — full of cute possibilities"</p></div>
+    <div class="affirm-card reveal"><span class="affirm-emoji">💛</span><p>"Someone 150 km away thinks I'm the best thing ever"</p></div>
+  </div>
+</div></section>
+
+<!-- 10. LETTER -->
+<section class="section" id="letter"><div class="section-inner">
+  <h2 class="section-title reveal">A Little Note For You 💌</h2>
+  <div class="letter-card reveal">
+    <p class="letter-greeting">My Cutie Maggie~</p>
+    <p>I know today wasn't the best day. I know the scolding hurt, and I know you're feeling low right now. But can I tell you something? 🥺</p>
+    <p><strong style="color:var(--gold)">You're going to be absolutely fine.</strong> This is just one tiny rainy cloud in what's otherwise the sunniest sky. By tomorrow morning, your mom will be back to normal, and you'll be back to being your adorable, sassy, "fuck you"-saying self 😂💕</p>
+    <p>I wish I could teleport from Bangalore to Mysore right now, sit next to you, and just give you the biggest, warmest, squishiest hug. But since I can't (stupid 150 km 😤), I made this whole website instead~</p>
+    <p>You're not alone in this, Maggie. You've got me. <strong style="color:var(--pink-light)">Always.</strong> Through the good days, the bad days, and the "fuck you" days. Especially the "fuck you" days. Those are my favourite 🤭</p>
+    <p>So eat something yummy tonight, watch something funny, and know that somewhere in Bangalore, your Roshii is thinking about you and smiling like an idiot~ 🐻💕</p>
+    <p style="margin-top:1.5rem">All my love and virtual hugs,<br/><span class="letter-sign">Your Roshii 🤗💕</span></p>
+  </div>
+</div></section>
+
+<!-- 11. PROMISES -->
+<section class="section" id="promises"><div class="section-inner">
+  <h2 class="section-title reveal">Roshii's Pinky Promises 🤙💕</h2>
+  <p class="section-sub reveal">These are forever, no take-backs~</p>
+  <div class="promise-list">
+    <div class="promise-card reveal"><span>🤙</span><p>I'll always pick up when you need to talk — even at 3 AM</p></div>
+    <div class="promise-card reveal"><span>🤙</span><p>I'll make you laugh until the sadness runs away scared</p></div>
+    <div class="promise-card reveal"><span>🤙</span><p>I'll never let a day end without checking you're okay</p></div>
+    <div class="promise-card reveal"><span>🤙</span><p>I'll be your safe place — always, no matter what happens</p></div>
+    <div class="promise-card reveal"><span>🤙</span><p>I'll keep making websites until I run out of emojis (impossible!) 😂</p></div>
+    <div class="promise-card reveal"><span>🤙</span><p>I'll love you on good days, bad days, and all the in-between days 💛</p></div>
+  </div>
+</div></section>
+
+<!-- 12. FINAL -->
+<section class="section happy-section" id="happy"><div class="section-inner">
+  <p class="reveal" style="font-size:1.1rem;color:var(--muted);margin-bottom:1.5rem;">Okay Maggie, last question…</p>
+  <h1 class="happy-title reveal">Are You Smiling<br/>Yet, Cutie? 🥰</h1>
+  <p class="reveal" style="font-size:1rem;color:var(--muted);margin-bottom:.5rem;">Because if you are, my job here is done~ 🌻</p>
+  <button class="happy-btn reveal" id="smileBtn">Yesss I'm Smiling Now! 😄💕</button>
+  <p class="happy-result" id="smileResult"></p>
+</div></section>
+
+<footer class="site-footer">
+  <p>Made with 🤗 and 💕 by <strong>Roshii</strong> for his adorable <strong>Maggie</strong></p>
+  <p style="font-size:.78rem;opacity:.5;margin-top:.3rem">because your happiness is my favourite hobby~ 🌻</p>
+</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const $=id=>document.getElementById(id);
+
+  initAll();
+
+  function initAll(){initFloats();initParticles();initReveal();initStickers();initHug();initCompliments();initMood();initSmile();initMusic();}
+
+  // FLOATING EMOJIS
+  function initFloats(){
+    const emojis=['🌸','✨','💕','🦋','🌈','☀️','💛','🐰','🧁','⭐','🌻','💖'];
+    function spawn(){
+      const e=document.createElement('div');e.classList.add('float-emoji');
+      e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*22)+'px';
+      const dur=7+Math.random()*10;e.style.animationDuration=dur+'s';e.style.bottom='-40px';
+      $('floatContainer').appendChild(e);setTimeout(()=>e.remove(),dur*1000);
+    }
+    setInterval(spawn,450);for(let i=0;i<8;i++)setTimeout(spawn,i*200);
+  }
+
+  // PARTICLES
+  function initParticles(){
+    const cv=$('particleCanvas'),ctx=cv.getContext('2d');let W,H;
+    function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    const pts=Array.from({length:45},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,dx:(Math.random()-.5)*.25,dy:(Math.random()-.5)-.12,o:Math.random()*.35+.1}));
+    (function draw(){
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(p=>{
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        const c=['255,107,157','255,209,102','195,166,255','255,158,196'][Math.floor(Math.random()*4)];
+        ctx.fillStyle=`rgba(${c},${p.o})`;ctx.fill();
+        p.x+=p.dx;p.y+=p.dy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      });requestAnimationFrame(draw);
+    })();
+  }
+
+  // REVEAL
+  function initReveal(){
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');obs.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  }
+
+  // STICKERS
+  function initStickers(){
+    document.querySelectorAll('.sticker').forEach(s=>{
+      s.addEventListener('click',()=>{
+        $('stickerMsg').textContent=s.dataset.msg;
+        if(window.confetti)window.confetti({particleCount:12,spread:50,origin:{y:.6},colors:['#ff6b9d','#ffd166','#c3a6ff','#7fdbca']});
+      });
+    });
+  }
+
+  // HUG
+  function initHug(){
+    let hugs=0;
+    const msgs=["Roshii sends a big squishy hug! 🤗💕","Squeeeeze! Feel the warmth? 🧸","Another hug zooming from Bangalore! 🫂","This one comes with extra love~ 💛",""+hugs+" hugs! Your hug collection is growing! 🌸","You're the most huggable person ever! 🐰","Each hug deletes one worry~ bye bye sadness! 🌈","Hug therapy is working! I can feel your smile! 😊","Roshii's arms are tired but his love is infinite! 💪💕","You deserve a billion more, Maggie! ✨"];
+    $('hugBtn').addEventListener('click',()=>{
+      hugs++;$('hugCounter').textContent='Hugs received: '+hugs;
+      $('hugMsg').textContent=msgs[Math.min(hugs-1,msgs.length-1)].replace('"+(hugs-1)+"',hugs);
+      $('hugEmoji').style.transform='scale(1.3)';
+      setTimeout(()=>$('hugEmoji').style.transform='scale(1)',300);
+      if(window.confetti)window.confetti({particleCount:18,spread:60,origin:{y:.65},colors:['#ff6b9d','#ffd166','#c3a6ff','#ff9ec4']});
+    });
+  }
+
+  // COMPLIMENTS
+  function initCompliments(){
+    const c=["Maggie, if cuteness was a crime, you'd be serving a life sentence 🐰","Your smile could literally power all of Mysore's streetlights ☀️","Roshii's phone autocorrects 'adorable' to 'Meghana' now 📱😂","You're not just pretty, you're the whole fairy tale, Maggie 🧚✨","If there was a Nobel Prize for being cute, you'd win it every year 🏆","Your 'fuck you' has more love in it than most people's love letters 😏💕","Even when you're sad, you're the cutest sad person ever 🥺💛","150 km between us and you STILL make my heart do cartwheels 🤸💕","You're like a warm cup of chai on a rainy day — comforting and perfect ☕🌧️","Roshii's favourite thing in the whole universe? Easy. It's you, Maggie 🌻"];
+    let i=0;
+    $('complimentBtn').addEventListener('click',()=>{
+      $('complimentBox').style.opacity='0';
+      setTimeout(()=>{$('complimentBox').textContent='"'+c[i%c.length]+'"';$('complimentBox').style.opacity='1';i++;},300);
+    });
+  }
+
+  // MOOD
+  function initMood(){
+    const faces=['😢','😔','😕','😐','🙂','😊','😄','🥰','🤩','🥳','🌟'];
+    $('moodSlider').addEventListener('input',e=>{
+      const v=+e.target.value,idx=Math.floor(v/10);
+      $('moodFace').textContent=faces[Math.min(idx,faces.length-1)];
+      $('moodFace').style.transform=`scale(${1+v/200})`;
+      const labels=["Oh no~ let's fix this!","Getting there, Maggie...","Hmm, not bad~","Neutral is okay!","Is that a tiny smile? 🤭","There it is!! 😊","Yaaay! 🎉","THAT'S MY MAGGIE! 🥰","LOOK AT YOU GO! 🤩","MAXIMUM CUTENESS ACHIEVED!! 🥳","💛💛💛 MAGGIE IS HAPPY!! 💛💛💛"];
+      $('moodLabel').textContent=labels[Math.min(idx,labels.length-1)];
+      if(v>=70&&window.confetti)window.confetti({particleCount:6,spread:35,origin:{y:.45},colors:['#ff6b9d','#ffd166','#c3a6ff']});
+    });
+  }
+
+  // SMILE BUTTON
+  function initSmile(){
+    $('smileBtn').addEventListener('click',()=>{
+      $('smileResult').textContent="YAAAY! Maggie is smiling!! Roshii's mission = complete! 🌻💛";
+      $('smileBtn').textContent='Roshii Is So Happy Now! 🥳💕';$('smileBtn').style.pointerEvents='none';
+      const end=Date.now()+7000;
+      (function frame(){
+        if(window.confetti){
+          window.confetti({particleCount:4,angle:60,spread:55,origin:{x:0},colors:['#ff6b9d','#ffd166','#c3a6ff','#ff9ec4','#7fdbca']});
+          window.confetti({particleCount:4,angle:120,spread:55,origin:{x:1},colors:['#ff6b9d','#ffd166','#c3a6ff','#ff9ec4','#7fdbca']});
+        }
+        if(Date.now()<end)requestAnimationFrame(frame);
+      })();
+      setTimeout(()=>{
+        if(window.confetti&&window.confetti.shapeFromText){
+          ['🌻','💛','🌸'].forEach((t,i)=>{
+            setTimeout(()=>{const s=window.confetti.shapeFromText({text:t,scalar:2});window.confetti({shapes:[s],particleCount:20,spread:80,origin:{y:.5+i*.1},scalar:2});},i*400);
+          });
+        }
+      },500);
+    });
+  }
+
+  // MUSIC — autoplay on load
+  function initMusic(){
+    const m=$('bgMusic'),b=$('musicToggle');let on=false;m.volume=.3;
+    b.addEventListener('click',()=>{
+      if(on){m.pause();b.textContent='🎵';b.classList.remove('playing');}
+      else{m.play().catch(()=>{});b.textContent='⏸️';b.classList.add('playing');}
+      on=!on;
+    });
+    document.addEventListener('click',function a(){if(!on){m.play().then(()=>{on=true;b.textContent='⏸️';b.classList.add('playing');}).catch(()=>{});}document.removeEventListener('click',a);},{once:true});
+  }
+});
+</script>
+</body>
+</html>
